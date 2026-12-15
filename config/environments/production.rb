@@ -27,6 +27,8 @@ Rails.application.configure do
   #Rails.application.routes.default_url_options[:host] = 'pvsge081.labs.vu.nl'
   # prevent host header injection
   config.action_controller.default_url_options = {host: ENV["SITE_NAME"]}
+  # Redirects go to SITE_NAME, also when the site is visited through another hostname.
+  config.action_controller.allowed_redirect_hosts = [ENV["SITE_NAME"]].compact
   config.action_mailer.default_url_options = {host: ENV["SITE_NAME"]}
 
   # Disable serving static files from the `/public` folder by default since

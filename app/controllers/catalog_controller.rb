@@ -196,6 +196,8 @@ class CatalogController < ApplicationController
           qf: '${author_qf}',
           pf: '${author_pf}'
       }
+      # the advanced search form needs references instead of the expanded values
+      field.solr_adv_parameters = {qf: '$author_qf', pf: '$author_pf'}
     end
 
     config.add_search_field('instrument_sm', label: 'Instrument') do |field|
@@ -203,6 +205,8 @@ class CatalogController < ApplicationController
           qf: '${instrument_qf}',
           pf: '${instrument_pf}'
       }
+      # the advanced search form needs references instead of the expanded values
+      field.solr_adv_parameters = {qf: '$instrument_qf', pf: '$instrument_pf'}
     end
 
     # Now we see how to over-ride Solr request handler defaults, in this
@@ -216,6 +220,8 @@ class CatalogController < ApplicationController
           qf: '${title_qf}',
           pf: '${title_pf}'
       }
+      # the advanced search form needs references instead of the expanded values
+      field.solr_adv_parameters = {qf: '$title_qf', pf: '$title_pf'}
     end
 
     # Add it to solr schema first

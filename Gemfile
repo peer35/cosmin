@@ -7,11 +7,11 @@ end
 
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 8.1.3'
+gem 'rails', '~> 8.1.4'
 # Use sqlite3 as the database for Active Record (test env only; dev/prod use Postgres)
 gem 'sqlite3', '~> 2.1'
 # Use Puma as the app server
-gem 'puma', '~> 6.4'
+gem 'puma', '~> 7.2'
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 6.0'
 # Use Terser as compressor for JavaScript assets (Uglifier/UglifyJS2 can't
@@ -62,6 +62,8 @@ group :development, :test do
 end
 
 gem 'rsolr', '>= 1.0'
+# No longer bundled with Ruby since 3.4, used for the exports and the proqolid import
+gem 'csv'
 gem 'devise'
 gem 'devise-guests', '~> 0.6'
 

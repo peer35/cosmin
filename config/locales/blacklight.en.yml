@@ -1,3 +1,6 @@
 en:
   blacklight:
     application_name: 'COSMIN database'
+
+  admin:
+    need_login: 'Please log in as an administrator to manage the records and instruments.'
