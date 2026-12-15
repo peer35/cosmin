@@ -7,7 +7,7 @@ SitemapGenerator::Sitemap.create do
 
   # Add single record pages
   cursorMark = '*'
-  solr = RSolr.connect :url => 'http://solr:8983/solr/cosmin-core'
+  solr = RSolr.connect :url => Rails.application.config_for(:blacklight)['url']
 
   loop do
     response = solr.get('select', :params => {# you may need to change the request handler

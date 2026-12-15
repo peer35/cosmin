@@ -66,15 +66,22 @@ class Record < ApplicationRecord
 =end
   end
 
-  def update_index
+  # Reindex everything with a single commit at the end: every commit rebuilds the
+  # suggester, which takes seconds.
+  def self.reindex_all
+    find_each { |record| record.update_index(commit: false) }
+    RSolr.connect(:url => Rails.application.config_for(:blacklight)['url']).commit
+  end
+
+  def update_index(commit: true)
     # needed for indexall
-    update_solr
+    update_solr(commit: commit)
   end
 end
 
 private
 
-def update_solr
+def update_solr(commit: true)
   record = self
   solr_config = Rails.application.config_for :blacklight
   solr = RSolr.connect :url => solr_config['url'] # get this from blacklight config
@@ -124,11 +131,10 @@ def update_solr
                :tmi_sm => record.tmi.sort!,
                :author_sort => first_author,
                :weight_f => 100
-    solr.commit
   else
     solr.delete_by_id(record.id)
-    solr.commit
   end
+  solr.commit if commit
   return true
 end
 

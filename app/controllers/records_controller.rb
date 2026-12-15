@@ -148,10 +148,8 @@ class RecordsController < ApplicationController
   # GET /records/record/indexall
   def indexall
     respond_to do |format|
-      Record.all.each do |record|
-        record.delay.update_index
-      end
-      flash[:notice] = 'Records reindexed.'
+      Record.delay.reindex_all
+      flash[:notice] = 'Records are being reindexed.'
       format.html { redirect_to :controller => 'catalog', action: "index" }
     end
   end
