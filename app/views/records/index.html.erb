@@ -92,10 +92,13 @@
 
 
 <script>
-    $('select').change(function () {
-        var val = $(this).val();
-        location.href = URL_add_parameter(location.href, 'filter', val);
-    });
+    // application.js is deferred, so jQuery isn't available yet on a full page load.
+    document.addEventListener('turbolinks:load', function () {
+        $('#filter').change(function () {
+            var val = $(this).val();
+            location.href = URL_add_parameter(location.href, 'filter', val);
+        });
+    }, {once: true});
 
     function URL_add_parameter(url, param, value) {
         var hash = {};

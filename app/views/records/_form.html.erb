@@ -1,8 +1,9 @@
 <script>
-    $(document).ready(ready)
-    $(document).on('turbolinks:load', ready)
+    // application.js is deferred, so jQuery isn't available yet on a full page load.
+    // turbolinks:load fires both after a full load and after a Turbolinks visit.
+    document.addEventListener('turbolinks:load', initRecordForm, {once: true})
 
-    function ready() {
+    function initRecordForm() {
         //https://select2.org/data-sources/ajax
         $("#record_instrument_ids").select2({
             minimumInputLength: 3,

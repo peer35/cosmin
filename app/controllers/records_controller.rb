@@ -15,22 +15,11 @@ class RecordsController < ApplicationController
   include Blacklight::Configurable
   include Blacklight::Catalog
 
-  include Pundit::Authorization
-  rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+  include AdminOnly
 
   before_action :set_paper_trail_whodunnit
   before_action :set_record, only: [:show, :edit, :update, :destroy]
 
-  before_action :verify_user
-
-  def verify_user
-    if current_user.to_s.blank?
-      flash[:notice] = I18n.t('admin.need_login') and raise Blacklight::Exceptions::AccessDenied
-    elsif Rails.configuration.x.admin_users_email.include? current_user.email
-    else
-      raise Pundit::NotAuthorizedError
-    end
-  end
 
   # GET /records
   # GET /records.json
@@ -355,11 +344,6 @@ class RecordsController < ApplicationController
     #params[:record][:instruments] ||= []
     params.require(:record).permit!
   end
-end
-
-def user_not_uthorized
-  flash[:alert] = "You are not authorized to perform this action."
-  redirect_to(request.referrer || root_path)
 end
 
 def to_endnote_txt(status)

@@ -2,24 +2,14 @@ class InstrumentsController < ApplicationController
   require 'csv'
   require 'caxlsx'
 
-  include Pundit::Authorization
-  rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+  include AdminOnly
 
   before_action :set_paper_trail_whodunnit
   before_action :set_instrument, only: [:show, :edit, :update, :destroy]
 
-  before_action :verify_user, except: [:search]
+  skip_before_action :verify_user, only: [:search]
 
   helper_method :startletter
-
-  def verify_user
-    if current_user.to_s.blank?
-      flash[:notice] = I18n.t('admin.need_login') and raise Blacklight::Exceptions::AccessDenied
-    elsif Rails.configuration.x.admin_users_email.include? current_user.email
-    else
-      raise Pundit::NotAuthorizedError
-    end
-  end
 
   # GET /instruments
   # GET /instruments.json
@@ -155,11 +145,6 @@ class InstrumentsController < ApplicationController
   # Never trust parameters from the scary internet, only allow the white list through.
   def instrument_params
     params.require(:instrument).permit(:name, :reference, :doi, :pmid, :refurl, :url1, :url2, :url3, :status)
-  end
-
-  def user_not_authorized
-    flash[:alert] = "You are not authorized to perform this action."
-    redirect_to(request.referrer || root_path)
   end
 end
 
